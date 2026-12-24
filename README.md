@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/logo.png" alt="MAPSINT: OSINT for Google Maps" width="320">
+</p>
+
 # Maps Photo Dates
 
 Google Maps does not let you search a place's photos by date. This browser extension adds that: find photos by when they were taken or uploaded, by time of day, weekday or month, by media type and by contributor.
