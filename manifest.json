@@ -4,16 +4,45 @@
   "version": "0.1.0",
   "description": "Filter the photos of a Google Maps place by the date they were taken or uploaded.",
   "minimum_chrome_version": "111",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "maps-photo-dates@srdylancol",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
   "content_scripts": [
     {
-      "matches": ["https://www.google.com/maps*"],
-      "js": ["src/page-hook.js"],
+      "matches": [
+        "https://www.google.com/maps*"
+      ],
+      "js": [
+        "src/page-hook.js"
+      ],
       "run_at": "document_start",
       "world": "MAIN"
     },
     {
-      "matches": ["https://www.google.com/maps*"],
-      "js": ["src/parser.js", "src/filter.js", "src/meta-loader.js", "src/maps-gallery.js", "src/panel.js", "src/content.js"],
+      "matches": [
+        "https://www.google.com/maps*"
+      ],
+      "js": [
+        "src/parser.js",
+        "src/filter.js",
+        "src/meta-loader.js",
+        "src/maps-gallery.js",
+        "src/panel.js",
+        "src/content.js"
+      ],
       "run_at": "document_start"
     }
   ]

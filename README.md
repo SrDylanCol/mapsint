@@ -4,10 +4,14 @@ Browser extension that filters the photos of a Google Maps place by the date the
 
 ## Quick path
 
+Chrome and other Chromium browsers:
+
 1. Open `chrome://extensions` and enable **Developer mode**.
 2. Click **Load unpacked** and select this folder.
 3. Reload Google Maps, open a place and click its main photo.
 4. Click **Photo dates** at the top right.
+
+Firefox 140 or later: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on** and select `manifest.json`. Firefox removes it on restart.
 
 Sign in to Google Maps to see the full gallery. Signed-out visitors get a limited view with few photos.
 
@@ -30,10 +34,11 @@ Sign in to Google Maps to see the full gallery. Signed-out visitors get a limite
 - Some photos may have no taken date. They are hidden while a date range is active.
 - The data comes from undocumented Google Maps responses, which can change without notice.
 
-No data leaves the browser except those requests to Google Maps.
+The extension only contacts Google. See the [privacy policy](PRIVACY.md).
 
-## Tests
+## Development
 
 ```bash
-npm test
+npm test         # unit tests
+npm run package  # creates dist/maps-photo-dates.zip for both stores
 ```
