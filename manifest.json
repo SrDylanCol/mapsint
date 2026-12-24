@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "Maps Photo Dates",
+  "version": "0.1.0",
+  "description": "Filter the photos of a Google Maps place by the date they were taken or uploaded.",
+  "minimum_chrome_version": "111",
+  "content_scripts": [
+    {
+      "matches": ["https://www.google.com/maps*"],
+      "js": ["src/page-hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.google.com/maps*"],
+      "js": ["src/parser.js", "src/filter.js", "src/meta-loader.js", "src/maps-gallery.js", "src/panel.js", "src/content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
