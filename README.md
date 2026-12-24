@@ -93,3 +93,7 @@ There is no build step or dependency to install. After changing the code, reload
 npm test         # unit tests, needs Node.js
 npm run package  # creates dist/mapsint.zip for both stores, needs zip
 ```
+
+## License
+
+Copyright (C) 2026 Dylan Ospina. Licensed under the [GNU General Public License v3.0](LICENSE): you can use, change and share the code, but if you distribute a modified version, you must publish its source under the same license.
