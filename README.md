@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.png" alt="MAPSINT: OSINT for Google Maps" width="320">
+  <img src="docs/logo.png" alt="MAPSINT: OSINT for Google Maps" width="200">
 </p>
 
 # MAPSINT

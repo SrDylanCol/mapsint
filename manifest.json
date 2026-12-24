@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "MAPSINT",
   "version": "0.1.0",
-  "description": "Filter the photos of a Google Maps place by the date they were taken or uploaded.",
+  "description": "Filter the photos of a Google Maps place by date taken or uploaded, time of day, weekday and month.",
   "minimum_chrome_version": "111",
   "icons": {
     "16": "icons/icon-16.png",

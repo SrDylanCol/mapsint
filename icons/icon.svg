@@ -1,17 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="549 366 836 836">
-  <clipPath id="pin"><path d="M966 1182C800 1030 656 850 656 696a310 310 0 0 1 620 0C1276 850 1132 1030 966 1182z"/></clipPath>
-  <path d="M966 1182C800 1030 656 850 656 696a310 310 0 0 1 620 0C1276 850 1132 1030 966 1182z" fill="#1e3a8a"/>
-  <path d="M966 1132C820 995 693 835 693 696a273 273 0 0 1 546 0C1239 835 1112 995 966 1132z" fill="#2563eb"/>
-  <g clip-path="url(#pin)" stroke="#0b0e18" stroke-linecap="round">
-    <circle cx="966" cy="696" r="227" fill="#0b0e18" stroke="none"/>
-    <path d="M1154 883l91 91" stroke-width="130"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect x="9" y="9" width="110" height="110" rx="24" fill="#0b0e18" stroke="#33415c" stroke-width="2"/>
+  <g transform="translate(64 64) scale(.096) translate(-967 -784)">
+    <clipPath id="pin"><path d="M966 1182C800 1030 656 850 656 696a310 310 0 0 1 620 0C1276 850 1132 1030 966 1182z"/></clipPath>
+    <path d="M966 1182C800 1030 656 850 656 696a310 310 0 0 1 620 0C1276 850 1132 1030 966 1182z" fill="#1e3a8a"/>
+    <path d="M966 1132C820 995 693 835 693 696a273 273 0 0 1 546 0C1239 835 1112 995 966 1132z" fill="#2563eb"/>
+    <g clip-path="url(#pin)" stroke="#0b0e18" stroke-linecap="round">
+      <circle cx="966" cy="696" r="227" fill="#0b0e18" stroke="none"/>
+      <path d="M1154 883l91 91" stroke-width="130"/>
+    </g>
+    <g fill="none" stroke="#06b6d4" stroke-linecap="round">
+      <circle cx="966" cy="696" r="178" stroke-width="36"/>
+      <circle cx="966" cy="696" r="120" stroke-width="16"/>
+      <path d="M966 526v84M966 782v84M796 696h84M1052 696h84" stroke-width="16"/>
+      <path d="M1094 824l60 60" stroke-width="38"/>
+      <path d="M1154 883l91 91" stroke-width="68"/>
+    </g>
+    <circle cx="966" cy="696" r="33" fill="#ef4433"/>
   </g>
-  <g fill="none" stroke="#06b6d4" stroke-linecap="round">
-    <circle cx="966" cy="696" r="178" stroke-width="36"/>
-    <circle cx="966" cy="696" r="120" stroke-width="16"/>
-    <path d="M966 526v84M966 782v84M796 696h84M1052 696h84" stroke-width="16"/>
-    <path d="M1094 824l60 60" stroke-width="38"/>
-    <path d="M1154 883l91 91" stroke-width="68"/>
-  </g>
-  <circle cx="966" cy="696" r="33" fill="#ef4433"/>
 </svg>
