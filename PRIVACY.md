@@ -1,12 +1,12 @@
 # Privacy policy
 
-Last updated: December 23, 2026
+Last updated: December 24, 2026
 
 Maps Photo Dates does not collect, store, sell or share personal data. It has no servers, analytics or ads.
 
 ## What it reads
 
-While you view a place's photo gallery on Google Maps, the extension reads this content from the page: photo images, dates taken and uploaded, photo locations and contributor names. It uses them only to show, sort and filter the photos on your screen.
+While you view a place's photo gallery on Google Maps, the extension reads this content from the page: photo images, dates and times taken, dates uploaded, photo locations and contributor names. It uses them only to show, sort and filter the photos on your screen. The time comes from the data stored inside each image; the extension reads no other field from it.
 
 ## Where the data goes
 

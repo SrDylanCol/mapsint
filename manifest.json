@@ -37,6 +37,7 @@
       ],
       "js": [
         "src/parser.js",
+        "src/exif.js",
         "src/filter.js",
         "src/meta-loader.js",
         "src/maps-gallery.js",

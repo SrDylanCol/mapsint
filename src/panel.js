@@ -19,7 +19,11 @@
     header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 4px; }
     h2 { margin: 0; font-size: 16px; font-weight: 500; }
     .close { width: 32px; height: 32px; border: 0; border-radius: 50%; background: none; font-size: 20px; line-height: 1; }
-    form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 8px 16px 12px; border-bottom: 1px solid var(--line); }
+    form { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; padding: 8px 16px 12px; border-bottom: 1px solid var(--line); }
+    form > * { grid-column: span 3; }
+    form > .third { grid-column: span 2; }
+    form > .custom { display: none; }
+    form:has(option[value="custom"]:checked) > .custom { display: grid; }
     label { display: grid; gap: 2px; min-width: 0; font-size: 12px; color: var(--muted); }
     input, select { width: 100%; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px;
       background: var(--surface); color: var(--text); font-size: 14px; }
@@ -47,6 +51,14 @@
   function select(name, options) {
     return element('select', { name }, options.map(([value, text]) => element('option', { value, textContent: text })));
   }
+
+  const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September',
+    'October', 'November', 'December'];
+  const TIMES = [['any', 'Any'], ['day', 'Day'], ['night', 'Night'], ['custom', 'Custom']];
+
+  const timeFormat = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+  const formatTime = (minutes) => timeFormat.format(new Date(2000, 0, 1, Math.floor(minutes / 60), minutes % 60));
 
   const dateFormat = new Intl.DateTimeFormat(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -79,6 +91,15 @@
       element('label', {}, ['Order', select('sort', [['newest', 'Newest first'], ['oldest', 'Oldest first']])]),
       element('label', {}, ['From', element('input', { type: 'date', name: 'from' })]),
       element('label', {}, ['To', element('input', { type: 'date', name: 'to' })]),
+      element('label', { className: 'third', title: 'Day is 6:00–17:59. Night is 18:00–5:59.' }, ['Time taken', select('time', TIMES)]),
+      element('label', { className: 'third' }, ['Day taken', select('weekday', [
+        ['any', 'Any'], ['weekdays', 'Weekdays'], ['weekend', 'Weekend'], ...WEEKDAYS.map((name, i) => [i, name]),
+      ])]),
+      element('label', { className: 'third' }, ['Month taken', select('month', [
+        ['any', 'Any'], ...MONTHS.map((name, i) => [i + 1, name]),
+      ])]),
+      element('label', { className: 'custom' }, ['From time', element('input', { type: 'time', name: 'timeFrom' })]),
+      element('label', { className: 'custom' }, ['To time', element('input', { type: 'time', name: 'timeTo' })]),
       element('label', {}, ['Type', select('type', [['all', 'All'], ['photo', 'Photos'], ['video', 'Videos']])]),
       element('label', {}, ['Contributor', element('input', { type: 'search', name: 'contributor', autocomplete: 'off' })]),
       reset,
@@ -134,7 +155,8 @@
         entry = { node: element('li', {}, [link]), date, other, contributor };
         cards.set(photo.id, entry);
       }
-      const taken = describeDate('Taken', photo.taken);
+      const time = Number.isInteger(photo.time) ? `, ${formatTime(photo.time)}` : '';
+      const taken = describeDate('Taken', photo.taken) + time;
       const uploaded = describeDate('Uploaded', photo.uploaded);
       entry.date.textContent = basis === 'taken' ? taken : uploaded;
       entry.other.textContent = basis === 'taken' ? uploaded : taken;

@@ -31,3 +31,28 @@ export function metaResponse({ id, taken, uploaded, contributor }) {
   const attribution = [null, [[[contributor], '//maps.google.com/maps/contrib/1']]];
   return `)]}'\n${JSON.stringify([[], [[[1], [10, id], [10, 3, [4032, 3024]], null, attribution, null, details]]])}`;
 }
+
+// Same layout as the thumbnails Google serves: JFIF, then EXIF with the capture time.
+export function thumbnail(captured, { littleEndian = true } = {}) {
+  const tiff = new DataView(new ArrayBuffer(64));
+  const u16 = (at, value) => tiff.setUint16(at, value, littleEndian);
+  const u32 = (at, value) => tiff.setUint32(at, value, littleEndian);
+  tiff.setUint16(0, littleEndian ? 0x4949 : 0x4d4d);
+  u16(2, 42);
+  u32(4, 8);
+  u16(8, 1);
+  u16(10, 0x8769);
+  u16(12, 4);
+  u32(14, 1);
+  u32(18, 26);
+  u16(26, 1);
+  u16(28, 0x9003);
+  u16(30, 2);
+  u32(32, 20);
+  u32(36, 44);
+  const body = new Uint8Array(tiff.buffer);
+  body.set(new TextEncoder().encode(captured), 44);
+  const jfif = [0xff, 0xe0, 0, 16, ...new TextEncoder().encode('JFIF\0'), 1, 1, 0, 0, 1, 0, 1, 0, 0];
+  const exif = [0xff, 0xe1, 0, 72, ...new TextEncoder().encode('Exif\0\0'), ...body];
+  return Uint8Array.from([0xff, 0xd8, ...jfif, ...exif, 0xff, 0xdb, 0, 4]);
+}

@@ -14,11 +14,11 @@ test('reads id, upload date, media type and image from the photo list', () => {
   );
   assert.deepEqual(photos, [
     {
-      id: 'A', type: 'photo', uploaded: 20250915, taken: undefined, contributor: '',
+      id: 'A', type: 'photo', uploaded: 20250915, taken: undefined, time: undefined, contributor: '',
       image: 'https://lh3.googleusercontent.com/gps-cs-s/A', width: 3024, height: 4032, lat: 4.6, lng: -74.07,
     },
     {
-      id: 'B', type: 'video', uploaded: 20200308, taken: undefined, contributor: '',
+      id: 'B', type: 'video', uploaded: 20200308, taken: undefined, time: undefined, contributor: '',
       image: 'https://lh3.googleusercontent.com/gps-cs-s/B', width: 3024, height: 4032, lat: 4.6, lng: -74.07,
     },
   ]);

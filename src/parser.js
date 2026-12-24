@@ -38,6 +38,8 @@
       uploaded: toDate(entry[21]?.[6]?.[8]),
       // undefined: not requested yet. null: Google has no taken date.
       taken: undefined,
+      // Minutes since midnight, with the same undefined and null meanings.
+      time: undefined,
       contributor: '',
       image: url.split('=')[0],
       width,

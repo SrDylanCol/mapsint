@@ -24,6 +24,26 @@
     },
   });
 
+  const timeLoader = app.createMetaLoader({
+    async load(id) {
+      const photo = photos.get(id);
+      // The smallest thumbnails already carry the capture time.
+      const response = await fetch(`${photo.image}=w64-h64-n-k-no`);
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return app.readCaptureTime(new Uint8Array(await response.arrayBuffer()));
+    },
+    onLoaded(id, time) {
+      const photo = photos.get(id);
+      if (photo) photo.time = time;
+      scheduleRender();
+    },
+    onError(cause) {
+      error = `Google stopped returning photo times (${cause.message}).`;
+      scheduleRender();
+    },
+  });
+
   const panel = app.createPanel({
     onToggle: update,
     onChange: update,
@@ -31,6 +51,7 @@
     onRetry() {
       error = '';
       loader.retry();
+      timeLoader.retry();
       scheduleRender();
     },
     onOpenPhoto: app.gallery.openInGallery,
@@ -55,6 +76,7 @@
       metaTemplate ||= app.defaultMetaTemplate(place);
       photos.clear();
       loader.reset();
+      timeLoader.reset();
       panel.clear();
       error = '';
       loadingMore = false;
@@ -88,23 +110,31 @@
   }
 
   function update() {
-    const { basis, contributor } = panel.readForm();
-    const needsMeta = basis === 'taken' || contributor.trim() !== '';
+    const form = panel.readForm();
+    const needsMeta =
+      form.basis === 'taken' || form.contributor.trim() !== '' || form.weekday !== 'any' || form.month !== 'any';
     if (panel.isOpen() && needsMeta && metaTemplate) {
       loader.enqueue([...photos.values()].filter((photo) => photo.taken === undefined).map((photo) => photo.id));
+    }
+    if (panel.isOpen() && app.timeRange(form)) {
+      timeLoader.enqueue([...photos.values()].filter((photo) => photo.time === undefined).map((photo) => photo.id));
     }
     scheduleRender();
   }
 
-  function describeNotice(undated) {
+  function describeNotice({ undated, untimed }) {
     if (error) return error;
     const all = [...photos.values()];
     if (all.every((photo) => photo.uploaded === null)) {
       return 'No dates found. Google Maps may have changed its data format.';
     }
-    if (loader.pending() > 0) return `Loading details for ${loader.pending()} photos…`;
+    const pending = Math.max(loader.pending(), timeLoader.pending());
+    if (pending > 0) return `Loading details for ${pending} photos…`;
     if (!metaTemplate) return 'Open any photo in the gallery to load the dates photos were taken.';
-    return undated > 0 ? `${undated} photos without this date are hidden.` : '';
+    return [
+      undated > 0 ? `${undated} photos without this date are hidden.` : '',
+      untimed > 0 ? `${untimed} photos without a known time are hidden.` : '',
+    ].join(' ').trim();
   }
 
   function render() {
@@ -116,13 +146,14 @@
       ...form,
       from: app.inputToDate(form.from),
       to: app.inputToDate(form.to),
+      time: app.timeRange(form),
     });
     panel.render({
       total: photos.size,
       photos: result.photos,
       basis: form.basis,
       summary: `${result.photos.length} of ${photos.size} loaded photos`,
-      notice: describeNotice(result.undated),
+      notice: describeNotice(result),
       canRetry: error !== '',
       loadingMore,
     });
