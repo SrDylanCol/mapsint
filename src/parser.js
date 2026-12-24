@@ -5,6 +5,11 @@
   const IMAGE_HOST = /^https:\/\/lh\d\.googleusercontent\.com\//;
   const META_PREFIX = 'https://www.google.com/maps/photometa/';
   const MEDIA_VIDEO = 4;
+  // Request options copied from the URL Maps uses for its own photo viewer.
+  const META_OPTIONS =
+    '!4m61!1e1!1e2!1e3!1e4!1e5!1e6!1e8!1e12!1e17!2m1!1e1!4m1!1i48!5m1!1e1!5m1!1e2!6m1!1e1!6m1!1e2!9m36' +
+    '!1m3!1e2!2b1!3e2!1m3!1e2!2b0!3e3!1m3!1e3!2b1!3e2!1m3!1e3!2b0!3e3!1m3!1e8!2b0!3e3!1m3!1e1!2b0!3e3' +
+    '!1m3!1e4!2b0!3e3!1m3!1e10!2b1!3e2!1m3!1e10!2b0!3e3!11m2!3m1!4b1';
 
   function toDate(parts) {
     if (!Array.isArray(parts)) return null;
@@ -83,10 +88,17 @@
     return template.replace(photoId, (_, prefix) => prefix + encodeURIComponent(id));
   }
 
+  function defaultMetaTemplate(placeId) {
+    if (!placeId) return '';
+    const place = encodeURIComponent(placeId);
+    return `${META_PREFIX}v1?pb=!1m4!1smaps_sv.tactile!11m2!2m1!1b1!2m2!1sen!2sus!3m5!1m2!1e10!2sID!2m1!5s${place}${META_OPTIONS}`;
+  }
+
   globalThis.MapsPhotoDates = Object.assign(globalThis.MapsPhotoDates ?? {}, {
     parsePhotoList,
     parsePhotoMeta,
     parsePlaceId,
     buildMetaUrl,
+    defaultMetaTemplate,
   });
 })();

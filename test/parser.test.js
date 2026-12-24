@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import '../src/parser.js';
 import { PLACE_ID, listResponse, metaResponse, photoEntry } from './fixtures.js';
 
-const { parsePhotoList, parsePhotoMeta, parsePlaceId, buildMetaUrl } = globalThis.MapsPhotoDates;
+const { parsePhotoList, parsePhotoMeta, parsePlaceId, buildMetaUrl, defaultMetaTemplate } = globalThis.MapsPhotoDates;
 
 test('reads id, upload date, media type and image from the photo list', () => {
   const photos = parsePhotoList(
@@ -57,4 +57,11 @@ test('builds a metadata URL for another photo from the one Maps used', () => {
   assert.equal(buildMetaUrl(template, 'NEW'), template.replace('OLD', 'NEW'));
   assert.equal(buildMetaUrl('https://www.google.com/maps/photometa/v1?pb=!1m4', 'NEW'), null);
   assert.equal(buildMetaUrl('https://evil.example/maps/photometa/v1?pb=!1e10!2sOLD!2m1', 'NEW'), null);
+});
+
+test('builds a metadata URL from the place id when Maps has not requested one', () => {
+  const url = buildMetaUrl(defaultMetaTemplate(PLACE_ID), 'NEW');
+  assert.match(url, /^https:\/\/www\.google\.com\/maps\/photometa\/v1\?/);
+  assert.ok(url.includes('!1e10!2sNEW!2m1!5s0x8e3f99a6c60f7ccd%3A0xc18fcd6091a051ed!'));
+  assert.equal(defaultMetaTemplate(''), '');
 });

@@ -8,15 +8,14 @@
 
   const originalFetch = window.fetch;
   window.fetch = function (input, init) {
+    if (!isPhotoList(String(input?.url ?? input))) return Reflect.apply(originalFetch, this, arguments);
+    // Maps sends a Request object, whose body must be copied before it is used.
+    const body = init?.body === undefined && input instanceof Request ? input.clone().text() : String(init?.body ?? '');
     const response = Reflect.apply(originalFetch, this, arguments);
-    const url = String(input?.url ?? input);
-    if (isPhotoList(url)) {
-      const body = String(init?.body ?? '');
-      response
-        .then((result) => result.clone().text())
-        .then((text) => forward({ kind: 'list', text, body }))
-        .catch(() => {});
-    }
+    const text = response.then((result) => result.clone().text());
+    Promise.all([text, body])
+      .then(([responseText, requestBody]) => forward({ kind: 'list', text: responseText, body: requestBody }))
+      .catch(() => {});
     return response;
   };
 

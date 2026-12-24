@@ -52,6 +52,7 @@
     const place = app.parsePlaceId(body);
     if (place && place !== placeId) {
       placeId = place;
+      metaTemplate ||= app.defaultMetaTemplate(place);
       photos.clear();
       loader.reset();
       panel.clear();
