@@ -76,5 +76,5 @@
     return { from: inputToMinutes(timeFrom || '00:00'), to: inputToMinutes(timeTo || '23:59') };
   }
 
-  globalThis.MapsPhotoDates = Object.assign(globalThis.MapsPhotoDates ?? {}, { filterPhotos, inputToDate, timeRange });
+  globalThis.Mapsint = Object.assign(globalThis.Mapsint ?? {}, { filterPhotos, inputToDate, timeRange });
 })();

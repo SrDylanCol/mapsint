@@ -41,7 +41,7 @@
     return `https://www.google.com/maps/@${lat},${lng},3a,75y,90t/data=!3m8!1e2!3m6!1s${encodeURIComponent(id)}!2e10!3e12!6s${source}!7i${width}!8i${height}`;
   }
 
-  globalThis.MapsPhotoDates = Object.assign(globalThis.MapsPhotoDates ?? {}, {
+  globalThis.Mapsint = Object.assign(globalThis.Mapsint ?? {}, {
     gallery: { isOpen: () => document.querySelector(TILE) !== null, openInGallery, loadMore, photoUrl },
   });
 })();

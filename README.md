@@ -2,7 +2,7 @@
   <img src="docs/logo.png" alt="MAPSINT: OSINT for Google Maps" width="320">
 </p>
 
-# Maps Photo Dates
+# MAPSINT
 
 Google Maps does not let you search a place's photos by date. This browser extension adds that: find photos by when they were taken or uploaded, by time of day, weekday or month, by media type and by contributor.
 
@@ -91,5 +91,5 @@ There is no build step or dependency to install. After changing the code, reload
 
 ```bash
 npm test         # unit tests, needs Node.js
-npm run package  # creates dist/maps-photo-dates.zip for both stores, needs zip
+npm run package  # creates dist/mapsint.zip for both stores, needs zip
 ```

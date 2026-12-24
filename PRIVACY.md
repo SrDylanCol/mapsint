@@ -2,7 +2,7 @@
 
 Last updated: December 24, 2026
 
-Maps Photo Dates does not collect, store, sell or share personal data. It has no servers, analytics or ads.
+MAPSINT does not collect, store, sell or share personal data. It has no servers, analytics or ads.
 
 ## What it reads
 
@@ -14,4 +14,4 @@ The data stays in the memory of the open tab and disappears when you close or re
 
 ## Contact
 
-Open an issue at https://github.com/SrDylanCol/maps-photo-dates/issues.
+Open an issue at https://github.com/SrDylanCol/mapsint/issues.

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/filter.js';
 
-const { filterPhotos, inputToDate, timeRange } = globalThis.MapsPhotoDates;
+const { filterPhotos, inputToDate, timeRange } = globalThis.Mapsint;
 
 const photos = [
   { id: 'old', type: 'photo', taken: 20190627, uploaded: 20250101, contributor: 'Ana Pérez' },

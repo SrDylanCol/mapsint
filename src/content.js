@@ -1,5 +1,5 @@
 (() => {
-  const app = globalThis.MapsPhotoDates;
+  const app = globalThis.Mapsint;
   const photos = new Map();
   let placeId = '';
   let metaTemplate = '';
@@ -166,7 +166,7 @@
   }
 
   window.addEventListener('message', (event) => {
-    if (event.source !== window || event.data?.source !== 'maps-photo-dates') return;
+    if (event.source !== window || event.data?.source !== 'mapsint') return;
     if (event.data.kind === 'list') addPhotos(event.data);
     if (event.data.kind === 'meta') rememberMeta(event.data);
   });

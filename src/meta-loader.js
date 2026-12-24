@@ -57,5 +57,5 @@
     };
   }
 
-  globalThis.MapsPhotoDates = Object.assign(globalThis.MapsPhotoDates ?? {}, { createMetaLoader });
+  globalThis.Mapsint = Object.assign(globalThis.Mapsint ?? {}, { createMetaLoader });
 })();

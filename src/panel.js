@@ -186,5 +186,5 @@
     };
   }
 
-  globalThis.MapsPhotoDates = Object.assign(globalThis.MapsPhotoDates ?? {}, { createPanel });
+  globalThis.Mapsint = Object.assign(globalThis.Mapsint ?? {}, { createPanel });
 })();

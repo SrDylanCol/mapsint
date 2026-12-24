@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import '../src/parser.js';
 import { PLACE_ID, listResponse, metaResponse, photoEntry } from './fixtures.js';
 
-const { parsePhotoList, parsePhotoMeta, parsePlaceId, buildMetaUrl, defaultMetaTemplate } = globalThis.MapsPhotoDates;
+const { parsePhotoList, parsePhotoMeta, parsePlaceId, buildMetaUrl, defaultMetaTemplate } = globalThis.Mapsint;
 
 test('reads id, upload date, media type and image from the photo list', () => {
   const photos = parsePhotoList(

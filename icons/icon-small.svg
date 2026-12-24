@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="560 378 812 812">
+  <!-- Simplified version for 16 px, where the fine lines of icon.svg blur. -->
+  <path d="M966 1182C800 1030 656 850 656 696a310 310 0 0 1 620 0C1276 850 1132 1030 966 1182z" fill="#2563eb"/>
+  <circle cx="966" cy="696" r="225" fill="#0b0e18"/>
+  <path d="M1100 830l145 145" stroke="#0b0e18" stroke-width="150"/>
+  <circle cx="966" cy="696" r="165" fill="none" stroke="#22d3ee" stroke-width="66"/>
+  <path d="M1100 830l145 145" stroke="#22d3ee" stroke-width="90" stroke-linecap="round"/>
+  <circle cx="966" cy="696" r="62" fill="#ef4433"/>
+</svg>

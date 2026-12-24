@@ -27,7 +27,7 @@ async function send(...args) {
   return text;
 }
 
-const expected = { source: 'maps-photo-dates', kind: 'list', text: 'photos', body: 'f.req=place' };
+const expected = { source: 'mapsint', kind: 'list', text: 'photos', body: 'f.req=place' };
 
 test('forwards the body of a list request sent as a Request object', async () => {
   assert.equal(await send(new Request(LIST_URL, { method: 'POST', body: 'f.req=place' })), 'photos');

@@ -1,10 +1,10 @@
 {
-  "name": "maps-photo-dates",
+  "name": "mapsint",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "package": "mkdir -p dist && rm -f dist/maps-photo-dates.zip && zip -qr dist/maps-photo-dates.zip manifest.json src icons -x icons/icon.svg"
+    "package": "mkdir -p dist && rm -f dist/mapsint.zip && zip -qr dist/mapsint.zip manifest.json src icons -x \"icons/*.svg\""
   }
 }

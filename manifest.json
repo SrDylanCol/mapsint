@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Maps Photo Dates",
+  "name": "MAPSINT",
   "version": "0.1.0",
   "description": "Filter the photos of a Google Maps place by the date they were taken or uploaded.",
   "minimum_chrome_version": "111",
@@ -11,7 +11,7 @@
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "maps-photo-dates@srdylancol",
+      "id": "mapsint@srdylancol",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [

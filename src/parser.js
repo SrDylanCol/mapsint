@@ -96,7 +96,7 @@
     return `${META_PREFIX}v1?pb=!1m4!1smaps_sv.tactile!11m2!2m1!1b1!2m2!1sen!2sus!3m5!1m2!1e10!2sID!2m1!5s${place}${META_OPTIONS}`;
   }
 
-  globalThis.MapsPhotoDates = Object.assign(globalThis.MapsPhotoDates ?? {}, {
+  globalThis.Mapsint = Object.assign(globalThis.Mapsint ?? {}, {
     parsePhotoList,
     parsePhotoMeta,
     parsePlaceId,

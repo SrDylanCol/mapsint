@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../src/meta-loader.js';
 
-const { createMetaLoader } = globalThis.MapsPhotoDates;
+const { createMetaLoader } = globalThis.Mapsint;
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
 
 test('requests each photo once', async () => {

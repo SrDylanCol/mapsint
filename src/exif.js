@@ -51,5 +51,5 @@
     }
   }
 
-  globalThis.MapsPhotoDates = Object.assign(globalThis.MapsPhotoDates ?? {}, { readCaptureTime });
+  globalThis.Mapsint = Object.assign(globalThis.Mapsint ?? {}, { readCaptureTime });
 })();

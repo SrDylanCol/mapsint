@@ -4,7 +4,7 @@
   const isPhotoList = (url) => url.includes('/batchexecute') && url.includes('hspqX');
   const isPhotoMeta = (url) => url.includes('/maps/photometa/');
   const forward = (message) =>
-    window.postMessage({ source: 'maps-photo-dates', ...message }, window.location.origin);
+    window.postMessage({ source: 'mapsint', ...message }, window.location.origin);
 
   const originalFetch = window.fetch;
   window.fetch = function (input, init) {

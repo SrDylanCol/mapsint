@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import '../src/exif.js';
 import { thumbnail } from './fixtures.js';
 
-const { readCaptureTime } = globalThis.MapsPhotoDates;
+const { readCaptureTime } = globalThis.Mapsint;
 
 test('reads the capture time in minutes from a thumbnail, in both byte orders', () => {
   assert.equal(readCaptureTime(thumbnail('2025:03:03 13:17:58')), 13 * 60 + 17);
