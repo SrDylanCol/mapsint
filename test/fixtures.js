@@ -2,7 +2,7 @@
 
 export const PLACE_ID = '0x8e3f99a6c60f7ccd:0xc18fcd6091a051ed';
 
-export function photoEntry({ id, uploaded, video = false }) {
+export function photoEntry({ id, uploaded, video = false, panorama = false }) {
   const entry = new Array(22).fill(null);
   entry[0] = id;
   entry[1] = 10;
@@ -11,7 +11,7 @@ export function photoEntry({ id, uploaded, video = false }) {
   entry[21] = [
     null,
     [10, id],
-    [10, video ? 4 : 3, [4032, 3024]],
+    [10, video ? 4 : panorama ? 2 : 3, [4032, 3024]],
     null,
     null,
     null,

@@ -4,6 +4,7 @@
 (() => {
   const IMAGE_HOST = /^https:\/\/lh\d\.googleusercontent\.com\//;
   const META_PREFIX = 'https://www.google.com/maps/photometa/';
+  const MEDIA_PANORAMA = 2;
   const MEDIA_VIDEO = 4;
   // Request options copied from the URL Maps uses for its own photo viewer.
   const META_OPTIONS =
@@ -35,6 +36,7 @@
     return {
       id,
       type: entry[21]?.[2]?.[1] === MEDIA_VIDEO ? 'video' : 'photo',
+      panorama: entry[21]?.[2]?.[1] === MEDIA_PANORAMA,
       uploaded: toDate(entry[21]?.[6]?.[8]),
       // undefined: not requested yet. null: Google has no taken date.
       taken: undefined,

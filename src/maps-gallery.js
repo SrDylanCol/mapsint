@@ -36,9 +36,11 @@
     }
   }
 
-  function photoUrl({ id, image, width, height, lat, lng }) {
+  function photoUrl({ id, panorama, image, width, height, lat, lng }) {
     const source = encodeURIComponent(`${image}=w203-h270-k-no`);
-    return `https://www.google.com/maps/@${lat},${lng},3a,75y,90t/data=!3m8!1e2!3m6!1s${encodeURIComponent(id)}!2e10!3e12!6s${source}!7i${width}!8i${height}`;
+    // The flat viewer shows a 360 photo as distorted tiles.
+    const [view, kind] = panorama ? [1, 11] : [2, 12];
+    return `https://www.google.com/maps/@${lat},${lng},3a,75y,90t/data=!3m8!1e${view}!3m6!1s${encodeURIComponent(id)}!2e10!3e${kind}!6s${source}!7i${width}!8i${height}`;
   }
 
   globalThis.Mapsint = Object.assign(globalThis.Mapsint ?? {}, {
