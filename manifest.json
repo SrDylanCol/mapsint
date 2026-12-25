@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MAPSINT",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Filter the photos of a Google Maps place by date taken or uploaded, time of day, weekday and month.",
   "minimum_chrome_version": "111",
   "icons": {
@@ -39,6 +39,7 @@
         "src/parser.js",
         "src/exif.js",
         "src/filter.js",
+        "src/export.js",
         "src/meta-loader.js",
         "src/maps-gallery.js",
         "src/panel.js",

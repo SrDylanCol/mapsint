@@ -31,6 +31,9 @@
       background: none; color: var(--accent); font-weight: 500; }
     .status { padding: 8px 16px; font-size: 12px; color: var(--muted); }
     .status p { margin: 0; }
+    .status { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .status .export { flex: none; margin: 0; }
+    .action:disabled { opacity: .5; cursor: default; }
     .status .action { margin-top: 6px; }
     .grid { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 0 16px 16px; list-style: none;
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px 8px; align-content: start; }
@@ -71,7 +74,7 @@
     return date === null ? `${label}: unknown` : `${label}: ${formatDate(date)}`;
   }
 
-  function createPanel({ onToggle, onChange, onLoadMore, onRetry, onOpenPhoto, photoUrl }) {
+  function createPanel({ onToggle, onChange, onLoadMore, onExport, onRetry, onOpenPhoto, photoUrl }) {
     const host = element('div');
     const root = host.attachShadow({ mode: 'open' });
     const sheet = new CSSStyleSheet();
@@ -83,6 +86,7 @@
     const loadMore = element('button', { type: 'button', className: 'action' });
     const retry = element('button', { type: 'button', className: 'action', textContent: 'Try again' });
     const reset = element('button', { type: 'reset', className: 'action', textContent: 'Clear filters' });
+    const exportCsv = element('button', { type: 'button', className: 'action export' });
     const summary = element('p', { role: 'status' });
     const notice = element('p');
     const grid = element('ul', { className: 'grid' });
@@ -108,7 +112,7 @@
     const panel = element('section', { className: 'panel', ariaLabel: 'Photo dates', hidden: true }, [
       element('header', {}, [element('h2', { textContent: 'Photo dates' }), close]),
       form,
-      element('div', { className: 'status' }, [summary, notice, retry]),
+      element('div', { className: 'status' }, [element('div', {}, [summary, notice, retry]), exportCsv]),
       grid,
     ]);
     root.append(toggle, panel);
@@ -127,6 +131,7 @@
     form.addEventListener('reset', () => setTimeout(onChange));
     loadMore.addEventListener('click', onLoadMore);
     retry.addEventListener('click', onRetry);
+    exportCsv.addEventListener('click', onExport);
     // Maps binds global shortcuts, so typing here must not reach the page.
     for (const type of ['keydown', 'keyup', 'keypress']) {
       host.addEventListener(type, (event) => {
@@ -168,13 +173,15 @@
       host,
       readForm: () => Object.fromEntries(new FormData(form)),
       isOpen: () => !panel.hidden,
-      render({ total, photos, basis, summary: text, notice: noticeText, canRetry, loadingMore }) {
+      render({ total, photos, basis, summary: text, notice: noticeText, canRetry, loadingMore, exporting }) {
         toggle.textContent = `Photo dates (${total})`;
         if (panel.hidden) return;
         summary.textContent = text;
         notice.textContent = noticeText;
         retry.hidden = !canRetry;
         loadMore.textContent = loadingMore ? 'Stop loading' : 'Load more photos';
+        exportCsv.textContent = exporting ? 'Cancel export' : 'Export CSV';
+        exportCsv.disabled = photos.length === 0 && !exporting;
         const nodes = photos.map((photo) => card(photo, basis));
         const unchanged = nodes.length === grid.children.length && nodes.every((node, i) => node === grid.children[i]);
         if (!unchanged) grid.replaceChildren(...nodes);

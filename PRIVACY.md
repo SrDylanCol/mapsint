@@ -10,7 +10,7 @@ While you view a place's photo gallery on Google Maps, the extension reads this 
 
 ## Where the data goes
 
-The data stays in the memory of the open tab and disappears when you close or reload it. The extension sends requests only to Google, to get photo details and images. Those requests use your existing Google Maps session and are subject to Google's privacy policy.
+The data stays in the memory of the open tab and disappears when you close or reload it. If you click **Export CSV**, the extension saves a file with photo links, dates, times and locations to your device. It does not include contributor names or send the file anywhere. The extension sends requests only to Google, to get photo details and images. Those requests use your existing Google Maps session and are subject to Google's privacy policy.
 
 ## Contact
 

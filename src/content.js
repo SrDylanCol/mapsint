@@ -5,6 +5,7 @@
   let metaTemplate = '';
   let error = '';
   let loadingMore = false;
+  let exporting = false;
   let renderQueued = false;
 
   const loader = app.createMetaLoader({
@@ -48,6 +49,10 @@
     onToggle: update,
     onChange: update,
     onLoadMore: toggleLoadMore,
+    onExport() {
+      exporting = !exporting;
+      scheduleRender();
+    },
     onRetry() {
       error = '';
       loader.retry();
@@ -80,6 +85,7 @@
       panel.clear();
       error = '';
       loadingMore = false;
+      exporting = false;
     }
     for (const photo of found) if (!photos.has(photo.id)) photos.set(photo.id, photo);
     update();
@@ -109,16 +115,39 @@
     scheduleRender();
   }
 
+  function requestMeta(list) {
+    if (metaTemplate) loader.enqueue(list.filter((photo) => photo.taken === undefined).map((photo) => photo.id));
+  }
+
+  function requestTimes(list) {
+    timeLoader.enqueue(list.filter((photo) => photo.time === undefined).map((photo) => photo.id));
+  }
+
+  // Waits for the missing dates and times, so an empty cell means unknown and
+  // not just that the value was never requested.
+  function continueExport(list) {
+    if (error) {
+      exporting = false;
+      return;
+    }
+    requestMeta(list);
+    requestTimes(list);
+    if (loader.pending() > 0 || timeLoader.pending() > 0) return;
+    exporting = false;
+    if (list.length === 0) return;
+    const exportedAt = new Date();
+    const csv = app.toCsv(list, { photoUrl: app.gallery.photoUrl, exportedAt });
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    Object.assign(document.createElement('a'), { href: url, download: app.exportFileName(exportedAt) }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  }
+
   function update() {
     const form = panel.readForm();
     const needsMeta =
       form.basis === 'taken' || form.contributor.trim() !== '' || form.weekday !== 'any' || form.month !== 'any';
-    if (panel.isOpen() && needsMeta && metaTemplate) {
-      loader.enqueue([...photos.values()].filter((photo) => photo.taken === undefined).map((photo) => photo.id));
-    }
-    if (panel.isOpen() && app.timeRange(form)) {
-      timeLoader.enqueue([...photos.values()].filter((photo) => photo.time === undefined).map((photo) => photo.id));
-    }
+    if (panel.isOpen() && needsMeta) requestMeta([...photos.values()]);
+    if (panel.isOpen() && app.timeRange(form)) requestTimes([...photos.values()]);
     scheduleRender();
   }
 
@@ -148,6 +177,7 @@
       to: app.inputToDate(form.to),
       time: app.timeRange(form),
     });
+    if (exporting) continueExport(result.photos);
     panel.render({
       total: photos.size,
       photos: result.photos,
@@ -156,6 +186,7 @@
       notice: describeNotice(result),
       canRetry: error !== '',
       loadingMore,
+      exporting,
     });
   }
 
